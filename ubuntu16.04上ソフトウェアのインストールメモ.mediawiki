@@ -1,4 +1,4 @@
-= ffmpegを使ったopencvのインストール
+=ffmpegを使ったopencvのインストール
 
    conda remove opencv
    conda install ffmpeg
