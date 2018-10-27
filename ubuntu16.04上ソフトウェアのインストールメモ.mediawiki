@@ -1,11 +1,11 @@
-=ffmpegを使ったopencvのインストール
+=ffmpegを使ったopencvのインストール=
 
    conda remove opencv
    conda install ffmpeg
    conda install -c menpo opencv
    pip install opencv-contrib-python
 
-=opencvの再インストール
+=opencvの再インストール=
 
    sudo apt-get remove libopencv*
    sudo apt-get remove opencv*
@@ -31,11 +31,11 @@
    sudo make install
    sudo ldconfig
 
-= OpenCV アプリケーションのコンパイル
+=OpenCV アプリケーションのコンパイル=
 
    g++ test.cpp `pkg-config --cflags --libs opencv`
 
-= CUDA9.2のインストールとDRIVEAVのインストール
+=CUDA9.2のインストールとDRIVEAVのインストール=
 
 1. CUDA 9.2パッケージをhttps://developer.nvidia.com/cuda-92-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1604&target_type=deblocalからダウンロード
 
