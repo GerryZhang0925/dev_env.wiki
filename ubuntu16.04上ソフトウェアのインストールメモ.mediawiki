@@ -56,8 +56,20 @@
    driveav_samples-v1.2.131-4522892-424901-nogcid-linux-amd64-ubuntu1604.deb
    driveav-v1.2.131-4522892-424901-nogcid-linux-amd64-ubuntu1604.deb
 
-
-
-
-
+=Anacondaのインストール=
+==2.1 Git-flowのインストール==
+端末で下記コマンドを実行。<br>
+ sudo apt install git-flow
+==2.2 C/C++環境のインストール==
+端末で下記コマンドを実行。<br>
+　sudo apt install clang-3.9
+　sudo apt install libc++-dev
+  sudo apt install clang-format-3.9
+==2.3 デバッガーのインストール==
+端末で下記コマンドを実行。<br>
+  sudo apt install gdb
+==2.4 Python環境のインストール==
+  wget --no-check-certificate https://repo.continuum.io/archive/Anaconda3-4.4.0-Linux-x86_64.sh
+  chmod +x Anaconda3-4.4.0-Linux-x86_64.sh
+  ./Anaconda3-4.4.0-Linux-x86_64.sh
 
