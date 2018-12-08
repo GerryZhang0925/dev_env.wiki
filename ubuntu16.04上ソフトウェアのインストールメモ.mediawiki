@@ -32,7 +32,7 @@
    sudo make install
    sudo ldconfig
 
-=1.3 OpenCV アプリケーションのコンパイル=
+==1.3 OpenCV アプリケーションのコンパイル==
 
    g++ test.cpp `pkg-config --cflags --libs opencv`
 
@@ -94,3 +94,4 @@ Install CUDA 9.2 with following commands.
 3.6.3  Qt関連環境のインストール
 端末で下記コマンドを実行。<br>
   sudo apt install qt5-default freeglut3 freeglut3-dev libopencv-dev libboost-all-dev libglew-dev
+
