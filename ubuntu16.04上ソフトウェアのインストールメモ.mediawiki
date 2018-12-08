@@ -37,57 +37,60 @@
    g++ test.cpp `pkg-config --cflags --libs opencv`
 
 =2. CUDA9.2のインストールとDRIVEAVのインストール=
+==2.1 Download CUDA==
 
-1. CUDA 9.2パッケージをhttps://developer.nvidia.com/cuda-92-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1604&target_type=deblocalからダウンロード
+CUDA 9.2パッケージをhttps://developer.nvidia.com/cuda-92-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1604&target_type=deblocalからダウンロード
 
-2. Install CUDA 9.2 with following commands.
+==2.2 Install CUDA==
+Install CUDA 9.2 with following commands.
 
    sudo dpkg -i cuda-repo-ubuntu1604-9-2-local_9.2.148-1_amd64.deb
    sudo apt-key add /var/cuda-repo-<version>/7fa2af80.pub
    sudo apt-get update
    sudo apt-get install cuda
 
-3. Install patch for CUDA 9.2
+==2.3 Install patch for CUDA 9.2 ==
 
    sudo dpkg -i cuda-repo-ubuntu1604-9-2-148-local-patch-1_1.0-1_amd64.deb
 
-4. 下記三つのDRIVEAVパッケージをインストール
+==2.4 Install DriveAV==
+下記三つのDRIVEAVパッケージをインストール
 
    driveworks_data-v1.2.131-4522892-424901-nogcid-linux-amd64-ubuntu1604.deb
    driveav_samples-v1.2.131-4522892-424901-nogcid-linux-amd64-ubuntu1604.deb
    driveav-v1.2.131-4522892-424901-nogcid-linux-amd64-ubuntu1604.deb
 
-=Anacondaのインストール=
-==2.1 Git-flowのインストール==
+=3. Anacondaのインストール=
+==3.1 Git-flowのインストール==
 端末で下記コマンドを実行。<br>
  sudo apt install git-flow
-==2.2 C/C++環境のインストール==
+==3.2 C/C++環境のインストール==
 端末で下記コマンドを実行。<br>
   sudo apt install clang-3.9
   sudo apt install libc++-dev
   sudo apt install clang-format-3.9
-==2.3 デバッガーのインストール==
+==3.3 デバッガーのインストール==
 端末で下記コマンドを実行。<br>
   sudo apt install gdb
-==2.4 Python環境のインストール==
+==3.4 Python環境のインストール==
   wget --no-check-certificate https://repo.continuum.io/archive/Anaconda3-4.4.0-Linux-x86_64.sh
   chmod +x Anaconda3-4.4.0-Linux-x86_64.sh
   ./Anaconda3-4.4.0-Linux-x86_64.sh
-==2.5  Python上でライブラリをセットアップ==
+==3.5  Python上でライブラリをセットアップ==
 端末で下記コマンドを実行。<br>
   sudo apt install python-pip
   pip install hjson==3.0.0 jinja2==2.9.6 graphviz==0.8.1 jsonschema==2.6.0 zstd==1.3.3 bson==0.5.2 numpy==1.14.2 --trusted-host pypi.python.org --default-timeout=100
 上記コマンドはpython2に対して動作する可能性があるため、以下のコマンドを明示的に実行
   sudo apt install python3-pip
   pip3 install hjson==3.0.0 jinja2==2.9.6 graphviz==0.8.1 jsonschema==2.6.0 zstd==1.3.3 bson==0.5.2 numpy==1.14.2  --trusted-host pypi.python.org --default-timeout=100
-==2.6 IDE関連ツールのインストール==
-2.6.1  Graphvizのインストール
+==3.6 IDE関連ツールのインストール==
+3.6.1  Graphvizのインストール
 端末で下記コマンドを実行。<br>
   sudo apt install doxygen
   sudo apt install graphviz
-2.6.2  カバレッジ測定ツールのインストール
+3.6.2  カバレッジ測定ツールのインストール
 端末で下記コマンドを実行。<br>
   sudo apt install lcov
-2.6.3  Qt関連環境のインストール
+3.6.3  Qt関連環境のインストール
 端末で下記コマンドを実行。<br>
   sudo apt install qt5-default freeglut3 freeglut3-dev libopencv-dev libboost-all-dev libglew-dev
