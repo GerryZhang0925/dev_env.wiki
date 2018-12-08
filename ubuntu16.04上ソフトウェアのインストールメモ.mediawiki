@@ -220,4 +220,8 @@ Build docker image with the following docker file.
       rm -rf /var/lib/apt/lists/*
 
 コマンドは下記。ここでは例として生成するイメージ名は`adx_opengl`としている。  
-    `sudo docker build . -t adx_opengl  --build-arg http_proxy=http://xxx.xxx.xxx.xxx:xxxxx/ --build-arg https_proxy=http://xxx.xxx.xxx.xxx:xxxxx/`  
+   sudo docker build . -t adx_opengl  --build-arg http_proxy=http://xxx.xxx.xxx.xxx:xxxxx/ --build-arg https_proxy=http://xxx.xxx.xxx.xxx:xxxxx/
+
+==4.2 Download nVidia OpenGL Sample==
+nvidiaが公開しているサンプルコードをダウンロードする。  
+  git clone https://github.com/NVIDIAGameWorks/GraphicsSamples.git
