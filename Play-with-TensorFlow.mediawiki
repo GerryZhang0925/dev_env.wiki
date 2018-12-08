@@ -12,7 +12,7 @@ As a solution, a virtual environment can be used.
    (tensorflow)$ deactivate       # exit the virtual environment
 To use tensorflow often, the following command can be appended to ~/.bashrc file:
    alias tensorflow="source ~/envs/tensorflow/bin/activate"
-== 1.2 install for python ==
+== 1.2 install for Anaconda ==
 Create virtual environment, and install tensorflow on it.
    > conda create --name tensorflow_env
    > source activate tensorflow_env
