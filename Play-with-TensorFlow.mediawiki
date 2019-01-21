@@ -78,6 +78,7 @@ Install python3-distutils as following.
 ==== 5.3 Download and build ====
    git clone https://github.com/tensorflow/tensorflow.git
    cd tensorflow
+   git checkout r1.12
    # All tests (for C++ changes).
    bazel test //tensorflow/...
    # All Python tests (for Python front-end changes).
