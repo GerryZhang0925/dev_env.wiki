@@ -17,7 +17,7 @@ Create virtual environment, and install tensorflow on it.
    > conda create --name tensorflow_env3.6 python=3.6 anaconda
    > source activate tensorflow_env3.6
    (tensorflow)$ conda install -c anaconda tensorflow-gpu
-   (tensorflow)$ deactivate
+   (tensorflow)$ source deactivate tensorflow_env3.6
 
 === 2. Run TensorFlow ===
 ==== 2.1 Hello World ====
