@@ -52,11 +52,15 @@ Run following instructions.
    make clean && make
    ./mnistCUDNN
 
-=== 4.0 Install Bazel 0.17.2 ===
-Bazel is a tool that will be used for TensorFlow building. Install it as following.
+=== 4.0 Install Bazel 0.18.1 ===
+Bazel is a tool that will be used for TensorFlow building. Download bazel-0.18.1-installer-linux-x86_64.sh from https://github.com/bazelbuild/bazel/releases and install it as following.
+   chmod +x bazel-0.18.1-installer-linux-x86_64.sh
+   ./bazel-0.18.1-installer-linux-x86_64.sh --user
    sudo apt install curl
    sudo apt-get install openjdk-8-jdk
-   echo “deb [arch=amd64] http://storage.googleapis.com/bazel-apt stable jdk1.8” | sudo tee /etc/apt/sources.list.d/bazel.list
+   sudo add-apt-repository ppa:webupd8team/java
+   sudo apt-get update && sudo apt-get install oracle-java8-installer
+   echo "deb [arch=amd64] http://storage.googleapis.com/bazel-apt stable jdk1.8" | sudo tee /etc/apt/sources.list.d/bazel.list
    curl https://bazel.build/bazel-release.pub.gpg | sudo apt-key add -
    sudo apt-get update
    sudo apt-get install bazel
