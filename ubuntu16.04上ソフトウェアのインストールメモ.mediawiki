@@ -6,7 +6,32 @@
    conda install -c menpo opencv
    pip install opencv-contrib-python
 
-==1.2 opencvの再インストール==
+==1.2 Install x264 Codec ==
+
+    sudo apt-get remove ffmpeg x264 libx264-dev
+    sudo apt-get remove nasm
+    sudo apt-get remove yasm
+    sudo apt-get update
+    sudo apt-get install build-essential git-core checkinstall yasm texi2html libfaac-dev libopencore-amrnb-dev libopencore-amrwb-dev libsdl1.2-dev libtheora-dev libvorbis-dev libx11-dev libxfixes-dev libxvidcore-dev zlib1g-dev
+    cd 
+    mkdir codec
+    cd codec
+    wget https://www.nasm.us/pub/nasm/releasebuilds/2.13.03/nasm-2.13.03.tar.gz
+    tar xzvf nasm-2.13.03.tar.gz
+    cd nasm-2.13.03/
+    ./autogen.sh
+    ./configure
+    make
+    sudo make install
+    cd
+    cd codec
+    git clone http://git.videolan.org/git/x264.git
+    cd x264
+    ./configure --enable-static
+    make
+    sudo make install
+
+==1.3 opencvの再インストール==
 
    sudo apt-get remove libopencv*
    sudo apt-get remove opencv*
@@ -31,14 +56,29 @@
    cd opencv-3.4.0/
    mkdir build
    cd build
-   cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local -D WITH_TBB=ON -D WITH_V4L=ON -D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib-3.4.0/modules -D BUILD_EXAMPLES=ON -D WITH_OPENGL=ON -D WITH_QT=ON -D BUILD_TIFF=ON -D WITH_OPENMP=ON -D WITH_VTK=OFF ..
+   cmake  -D WITH_OPENGL=ON -D WITH_QT=ON -D CMAKE_BUILD_TYPE=RELEASE -D WITH_CUDA=ON -D CUDA_TOOLKIT_ROOT_DIR=/usr/local/cuda/ -D CMAKE_INSTALL_PREFIX=/usr/local -D WITH_TBB=ON -D WITH_V4L=ON -D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib-3.4.0/modules -D BUILD_EXAMPLES=ON -D WITH_OPENGL=ON -D WITH_QT=ON -D BUILD_TIFF=ON -D WITH_OPENMP=ON -D WITH_VTK=OFF ..
    make -j4
    sudo make install
    sudo ldconfig
 
-==1.3 OpenCV アプリケーションのコンパイル==
+==1.4 OpenCV アプリケーションのコンパイル==
 
    g++ test.cpp `pkg-config --cflags --libs opencv`
+
+==1.5 install MP3 support==
+
+    sudo apt-get install libmp3lame-dev
+
+==1.6 install ffmpeg==
+
+    cd 
+    cd codec
+    git clone https://git.videolan.org/git/ffmpeg.git
+    cd ffmpeg
+    ./configure --prefix=/home/gzhang/anaconda3 --enable-gpl --enable-version3 --enable-nonfree --enable-postproc --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libtheora --enable-libvorbis --enable-libx264 --enable-libxvid --enable-libmp3lame --enable-libvpx
+    make
+    sudo make install
+
 
 =2. CUDA9.2のインストールとDRIVEAVのインストール=
 ==2.1 Download CUDA==
