@@ -79,6 +79,14 @@
     make
     sudo make install
 
+==1.7 Abstract PNG files from a movie with ffmpeg==
+
+    ffmpeg -i input.mp4 -vcodec png image_%03d.png
+
+==1.8 Create a movie from PNG files with ffmpeg==
+
+    ffmpeg -framerate 30 -i image_%03d.png -vcodec libx264 -pix_fmt yuv420p -r 60 out.mp4
+
 
 =2. CUDA9.2のインストールとDRIVEAVのインストール=
 ==2.1 Download CUDA==
