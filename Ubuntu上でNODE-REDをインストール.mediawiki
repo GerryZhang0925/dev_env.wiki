@@ -16,4 +16,3 @@
 
 ===6. Node-REDへのアクセス ===
 　ウェブブラウザからhttp://localhost:1880/へアクセス
-   > n --stable
