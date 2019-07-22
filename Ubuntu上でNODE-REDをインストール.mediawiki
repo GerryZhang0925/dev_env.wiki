@@ -2,3 +2,18 @@
    > sudo apt-get install nodejs-legacy
    > sudo apt-get install npm
 
+===2. Node-REDのインストール ===
+   > sudo npm install -g --unsafe-perm node-red node-red-admin
+
+===3. nのインストール ===
+   > npm install -g n
+
+===4. nを使ったnode.jsの更新 ===
+   > sudo n stable
+
+===5. Node-REDの起動 ===
+   > node-red
+
+===6. Node-REDへのアクセス ===
+　ウェブブラウザからhttp://localhost:1880/へアクセス
+   > n --stable
