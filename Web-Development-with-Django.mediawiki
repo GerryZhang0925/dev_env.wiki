@@ -118,7 +118,7 @@ Edit the file of myapp/views.py to add following code.
 
 =====3.5 Migrate pages and run the server=====
 Execute the following commands.
-
-    $ python manage.py migrate
-    $ python manage.py runserver
+     
+     $ python manage.py migrate
+     $ python manage.py runserver
     
