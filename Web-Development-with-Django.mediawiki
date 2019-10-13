@@ -226,7 +226,7 @@ Install Faker
     $ conda install -c conda-forge faker
 
 =====6.2 Create a test data generation script=====
-Create a script which uses faker.
+Create a script which uses faker and run it.
     
     import os
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'first_project.settings')
@@ -267,3 +267,52 @@ Create a script which uses faker.
         populate(20)
         print("populating complete!")
 
+====7. Construct a complete website====
+=====7.1 Call model from view=====
+Edit the file of myapp/views.py
+    
+    from django.shortcuts import render
+    from django.http import HttpResponse
+    from first_app.models import Topic,Webpage,AccessRecord
+    
+    def index(request):
+        webpages_list = AccessRecord.objects.order_by('date')
+        date_dict = {'access_records':webpages_list}
+        return render(request, 'first_app/index.html', context=date_dict)
+
+and the file template/myapp/index.html
+    
+    <!DOCTYPE html>
+    {% load staticfiles %}
+    <html>
+      <head>
+        <meta charset="utf-8">
+        <title>Django Level Two</title>
+        <link rel="stylesheet" href="{% static "css/mystyle.css"}"/>
+      </head>
+      <body>
+        <h1>Hi welcome to Django Level two!</h1>
+        <h2>Here are your access records:</h2>
+    
+        <div class="djangtwo">
+          {% if access_records %}
+          <table>
+	    <thread>
+	      <th>Site Name</th>
+	      <th>Data Accessed</th>
+	    </thread>
+    
+	    {% for acc in access_records %}
+	    <tr>
+	      <td>{{ acc.name }}</td>
+	      <td>{{ acc.date }}</td>
+	    </tr>
+	    {% endfor %}
+          </table>
+          {% else %}
+          <p>NO ACCESS RECORDS FOUND!</p>
+          {% endif %}
+    
+        </div>
+      </body>
+    </html>
