@@ -1,0 +1,72 @@
+====1. Install on Linux====
+=====1.1 Create a virtual environment=====
+Create a virtual environment with the following command.
+   $ conda create -n pyhtml
+   $ conda info -e
+   $ source activate pyhtml
+
+=====1.2 Install django=====
+Install the django package with conda.
+   $ conda install django
+   $ sudo ln -s /home/gzhang/anaconda3/pkgs/django-1.11.3-py36_0/bin/django-admin.py /usr/local/bin/django-admin.py
+
+=====1.2 setting up a datebase=====
+Install mysql-python package with conda.
+   $ conda install mysql-python
+
+====2. Build a site====
+=====2.1 Create a project=====
+Run the following command to create a mysite directory in the current directory, then access http://127.0.0.1:8000/
+   $ sudo ln -s ~/anaconda3/pkgs/-1.11.10-py27hd476221_0/bin/django-admin.py /usr/local/bin/django-admin.py
+   $ django-admin.py startproject mysite
+   $ cd mysite
+   $ ls
+   manage.py mysite
+   $ python manage.py runserver
+
+=====2.2 Create an application inside the project=====
+Go into the directory of project and run the following command to create an application inside the project.
+   $ python manage.py startapp myapp
+and edit the file of myapp/views.py as following.
+   from django.shortcuts import render
+   from django.http import HttpResponse
+
+   def index(request):
+       return HttpResponse("<em>My First Project</em>")
+edit the file of mysite/setting.py as following to include myapp as an application.
+   INSTALLED_APPS = [
+      'django.contrib.admin',
+      'django.contrib.auth',
+      'django.contrib.contenttypes',
+      'django.contrib.sessions',
+      'django.contrib.messages',
+      'django.contrib.staticfiles',
+      'myapp'
+]
+edit the file of mysite/urls.py as following.
+   from django.conf.urls import url
+   from django.contrib import admin
+   from myapp import views
+   
+   urlpatterns = [
+      url(r'^$', views.index, name='index'),
+      url(r'^admin/', admin.site.urls),
+   ]
+Finally, start the server and open url of http://localhost:8000, we can find the application we defined.
+
+=====2.3 Map URL to an application=====
+Edit the file of mysite/urls.py to add following code to add supports of include.
+    from django.conf.urls import include
+
+    urlpattens = [
+       url(r'^myapp/', include('myapp.urls')),
+    ]
+Add a file named myapp/urls.py as following.
+    from django.conf.urls import url
+    from myapp import views
+
+    urlpatterns = [
+        url(r'^$', views.index, name='index'),
+    ]
+Finally, start the server and open url of http://localhost:8000/myapp/, we can find the application we defined.
+
