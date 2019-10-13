@@ -68,11 +68,22 @@ Add a file named myapp/urls.py as following.
 Finally, start the server and open url of http://localhost:8000/myapp/, we can find the application we defined.
 
 ====3. Create a template====
-=====3.1 Create a directory for template=====
+=====3.1 Create a file to define the template=====
 Create a directory for templates with following command.
     $ cd ~mysite
     $ mkdir templates
     $ mkdir templates/myapp
+Create a file of templates/myapp/help.html as following.
+    <!DOCTYPE html>
+    <html>
+       <head>
+          <meta charset="utf-8">
+          <title>HELP PAGE</title>
+       </head>
+       <body>
+          {{ help_insert }} 
+       </body>
+    </html>
 
 =====3.2 Configuration for templates=====
 Edit the file of mysite/settings.py to add following lines.
@@ -93,5 +104,12 @@ Edit the file of myapp/urls.py to add following lines.
 Edit the file of mysite/urls.py as following
     from django.conf.urls import include
     urlpatterns = [
-       url(r'^help/', include('my.urls'))
+       url(r'^help/', include('mypp.urls'))
     ]
+
+=====3.4 Define the viewer to use template=====
+Edit the file of myapp/views.py to add following code.
+    def help(request):
+        helpdict = {'help_insert':'HELP PAGE'}
+        return render(request, 'first_app/help.html', context=helpdict)
+    
