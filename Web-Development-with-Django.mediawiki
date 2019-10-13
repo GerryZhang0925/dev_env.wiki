@@ -8,7 +8,7 @@ Create a virtual environment with the following command.
 =====1.2 Install django=====
 Install the django package with conda.
    $ conda install django
-   $ sudo ln -s /home/gzhang/anaconda3/pkgs/django-1.11.3-py36_0/bin/django-admin.py /usr/local/bin/django-admin.py
+   $ sudo ln -s ~/anaconda3/pkgs/django-1.11.3-py36_0/bin/django-admin.py /usr/local/bin/django-admin.py
 
 =====1.2 setting up a datebase=====
 Install mysql-python package with conda.
@@ -68,3 +68,30 @@ Add a file named myapp/urls.py as following.
 Finally, start the server and open url of http://localhost:8000/myapp/, we can find the application we defined.
 
 ====3. Create a template====
+=====3.1 Create a directory for template=====
+Create a directory for templates with following command.
+    $ cd ~mysite
+    $ mkdir templates
+    $ mkdir templates/myapp
+
+=====3.2 Configuration for templates=====
+Edit the file of mysite/settings.py to add following lines.
+    TEMPLATE_DIR = os.path.join(BASE_DIR, 'templates')
+    TEMPLATES = [
+        {...
+         'DIRS': [TEMPLATE_DIR,],
+        }
+    ]
+
+=====3.3 Define URL to use template=====
+Edit the file of myapp/urls.py to add following lines.
+    from django.conf.urls import url
+    from myapp import views
+    urlpatterns = [
+       url(r'^$', views.help, name='help'),
+    ]
+Edit the file of mysite/urls.py as following
+    from django.conf.urls import include
+    urlpatterns = [
+       url(r'^help/', include('my.urls'))
+    ]
