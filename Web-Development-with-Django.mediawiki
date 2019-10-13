@@ -156,3 +156,36 @@ Edit the file of myapp/help.html as following.
           <img src="{% static "image/djangoguiter.jpg" %}" alt="Uh oh, didn't show!">
        </body>
     </html>
+
+====5. Create Models====
+=====5.1 Create Superuser to access model=====
+create superuser with the following command.
+    
+    python manage.py createsuperuser
+
+=====5.2 Define data model=====
+Edit myapp/models.py to contain three models.
+    
+    from django.db import models
+    
+    class Topic(models.Model):
+        top_name = models.CharField(max_length=264,unique=True)
+    
+        def __str__(self):
+            return self.top_name
+    
+    class Webpage(models.Model):
+        topic = models.ForeignKey(Topic)
+        name = models.CharField(max_length=264,unique=True)
+        url = models.URLField(unique=True)
+    
+        def __str__(self):
+            return self.name
+   
+    class AccessRecord(models.Model):
+        name = models.ForeignKey(Webpage)
+        date = models.DateField()
+    
+        def __str__(self):
+            return str(self.date)
+
