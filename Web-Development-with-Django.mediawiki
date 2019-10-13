@@ -47,7 +47,6 @@ edit the file of mysite/urls.py as following.
    from django.conf.urls import url
    from django.contrib import admin
    from myapp import views
-   
    urlpatterns = [
       url(r'^$', views.index, name='index'),
       url(r'^admin/', admin.site.urls),
@@ -57,16 +56,15 @@ Finally, start the server and open url of http://localhost:8000, we can find the
 =====2.3 Map URL to an application=====
 Edit the file of mysite/urls.py to add following code to add supports of include.
     from django.conf.urls import include
-
     urlpattens = [
        url(r'^myapp/', include('myapp.urls')),
     ]
 Add a file named myapp/urls.py as following.
     from django.conf.urls import url
     from myapp import views
-
     urlpatterns = [
         url(r'^$', views.index, name='index'),
     ]
 Finally, start the server and open url of http://localhost:8000/myapp/, we can find the application we defined.
 
+====3. Create a template====
