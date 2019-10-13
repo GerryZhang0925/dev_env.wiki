@@ -122,3 +122,37 @@ Execute the following commands.
      $ python manage.py migrate
      $ python manage.py runserver
     
+====4. Make use of static information====
+=====4.1 Create static information=====
+Create directories for static information.
+    
+    $ mkdir static
+    $ mkdir static/images
+    $ mkdir static/css
+
+=====4.2 Configure the path for static information=====
+Edit the file of mysite/settings.py as following.
+
+    STATIC_DIR = os.path.join(BASE_DIR, 'static')
+    STATIC_URL = '/static/'
+    STATICFILES_DIRS = [
+         STATIC_DIR,
+    ]
+
+=====4.3 Make the template to use static information=====
+Edit the file of myapp/help.html as following.
+    
+    <!DOCTYPE html>
+    {% load staticfiles %}
+    <html>
+       <head>
+          <meta charset="utf-8">
+          <title>HELP PAGE</title>
+          <link rel="stylesheet" href={% static "css/mystyle.css" %}"/> 
+       </head>
+       <body>
+          {{ help_insert }}
+          <h1>Hi, this is a picture of Django himself!</h1>
+          <img src="{% static "image/djangoguiter.jpg" %}" alt="Uh oh, didn't show!">
+       </body>
+    </html>
