@@ -111,12 +111,14 @@ Edit the file of mysite/urls.py as following
 
 =====3.4 Define the viewer to use template=====
 Edit the file of myapp/views.py to add following code.
+
     def help(request):
         helpdict = {'help_insert':'HELP PAGE'}
         return render(request, 'first_app/help.html', context=helpdict)
 
 =====3.5 Migrate pages and run the server=====
 Execute the following commands.
+
     $ python manage.py migrate
     $ python manage.py runserver
     
