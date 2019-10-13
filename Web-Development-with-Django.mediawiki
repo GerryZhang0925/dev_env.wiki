@@ -189,3 +189,32 @@ Edit myapp/models.py to contain three models.
         def __str__(self):
             return str(self.date)
 
+=====5.3 Create the models=====
+Edit the file myapp/models.py as following
+    
+    from django.contrib import admin
+    from first_app.models import AccessRecord,Topic,Webpage
+    # Register your models here.
+    admin.site.register(AccessRecord)
+    admin.site.register(Topic)
+    admin.site.register(Webpage)
+
+=====5.4 Migrate the models=====
+Migrate models with following commands.
+    
+    $ python manage.py migrate
+    $ python manage.py makemigrations myapp
+    $ python manage.py migrate
+
+=====5.5 Add records to defined models=====
+Add records with following commands.
+    
+    $ python manage.py shell
+    $ from myapp.models import Topic
+    $ print(Topic.objects.all())
+    <QuerySet []>
+    $ t = Topic(top_name="Social Network")
+    $ t.save()
+    $ print(Topic.objects.all())
+    <QuerySet [<Topic: Social Network>]>
+    $ quit()
