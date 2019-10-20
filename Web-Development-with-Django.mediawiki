@@ -321,6 +321,7 @@ and the file template/myapp/index.html
 =====8.1 install the REST framework=====
 Install the framework with following command.
     
+    conda upgrade -c anaconda django
     conda install -c conda-forge djangorestframework
 
 and edit the file of settings.py to add a installed application of rest_framework as following.
