@@ -302,12 +302,12 @@ and the file template/myapp/index.html
 	      <th>Data Accessed</th>
 	    </thread>
     
-	    {% for acc in access_records %}
-	    <tr>
-	      <td>{{ acc.name }}</td>
-	      <td>{{ acc.date }}</td>
-	    </tr>
-	    {% endfor %}
+            {% for acc in access_records %}
+            <tr>
+              <td>{{ acc.name }}</td>
+              <td>{{ acc.date }}</td>
+            </tr>
+           {% endfor %}
           </table>
           {% else %}
           <p>NO ACCESS RECORDS FOUND!</p>
@@ -316,3 +316,10 @@ and the file template/myapp/index.html
         </div>
       </body>
     </html>
+
+====8. Support for REST====
+=====8.1 install the REST framework=====
+Install the framework with following command.
+    
+    conda install -c conda-forge djangorestframework
+
