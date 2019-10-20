@@ -323,3 +323,16 @@ Install the framework with following command.
     
     conda install -c conda-forge djangorestframework
 
+and edit the file of settings.py to add a installed application of rest_framework as following.
+    
+    INSTALLED_APPS = [
+        'django.contrib.admin',
+        'django.contrib.auth',
+        'django.contrib.contenttypes',
+        'django.contrib.sessions',
+        'django.contrib.messages',
+        'django.contrib.staticfiles',
+        'myApp',
+        'rest_framwork'
+   ]
+
